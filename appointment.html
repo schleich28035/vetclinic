@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на приём</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #edf3ef;
+            color: #333333;
+            margin: 0;
+        }
+
+        header {
+            background-color: #315c4c;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        nav {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #315c4c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            background-color: white;
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 650px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #315c4c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd8d0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #315c4c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #244536;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ветеринарная клиника</h1>
+        <p>Запись пациента на приём</p>
+    </header>
+
+    <nav>
+        <a href="vetclinic.html">← Вернуться на главную страницу</a>
+    </nav>
+
+    <section>
+        <h2>Новая запись</h2>
+
+        <form id="appointmentForm">
+
+            <label for="patient">Выберите пациента:</label>
+            <select id="patient" required>
+                <option value="">Выберите животное</option>
+            </select>
+
+            <label for="date">Дата приёма:</label>
+            <input type="date" id="date" required>
+
+            <label for="time">Время приёма:</label>
+            <input type="time" id="time" required>
+
+            <label for="doctor">Ветеринарный врач:</label>
+            <select id="doctor" required>
+    <option value="">Выберите врача</option>
+    <option value="Иванова Анна Викторовна">Иванова Анна Викторовна</option>
+    <option value="Петров Сергей Николаевич">Петров Сергей Николаевич</option>
+    <option value="Сидорова Елена Павловна">Сидорова Елена Павловна</option>
+</select>
+
+            <label for="reason">Причина посещения:</label>
+            <input type="text" id="reason"
+                   placeholder="Например, плановый осмотр" required>
+
+            <button type="submit">Записать на приём</button>
+
+        </form>
+    </section>
+
+    <script>
+        // Получаем список зарегистрированных пациентов
+        const patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+        // Находим выпадающий список
+        const patientSelect = document.getElementById("patient");
+
+        // Добавляем пациентов в список
+        patients.forEach(patient => {
+            const option = document.createElement("option");
+
+            option.value = patient.id;
+            option.textContent = patient.name;
+
+            patientSelect.appendChild(option);
+        });
+
+        // Находим форму
+        const form = document.getElementById("appointmentForm");
+
+        // Обрабатываем отправку формы
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const selectedPatient = patients.find(
+                patient => String(patient.id) === patientSelect.value
+            );
+
+            if (!selectedPatient) {
+                alert("Сначала зарегистрируйте пациента!");
+                return;
+            }
+
+            // Создаём запись на приём
+            const appointment = {
+                id: Date.now(),
+                patientId: selectedPatient.id,
+                patientName: selectedPatient.name,
+                date: document.getElementById("date").value,
+                time: document.getElementById("time").value,
+                doctor: document.getElementById("doctor").value,
+                reason: document.getElementById("reason").value
+            };
+
+            // Получаем существующие записи
+            let appointments = JSON.parse(
+                localStorage.getItem("appointments")
+            ) || [];
+
+            // Добавляем новую запись
+            appointments.push(appointment);
+
+            // Сохраняем записи
+            localStorage.setItem(
+                "appointments",
+                JSON.stringify(appointments)
+            );
+
+            alert("Пациент успешно записан на приём!");
+
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>

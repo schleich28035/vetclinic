@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветеринарная клиника</title>
+
+    <style>
+         body {
+        font-family: Arial, sans-serif;
+        background-color: #edf3ef;
+        color: #333333;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #315c4c;
+        color: white;
+        text-align: center;
+        padding: 30px;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 32px;
+    }
+
+    header p {
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+
+    nav {
+        background-color: #ffffff;
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #d5e0d9;
+    }
+
+    nav a {
+        color: #315c4c;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 10px;
+        display: inline-block;
+    }
+
+    nav a:hover {
+        color: #8a6045;
+    }
+
+    section {
+        background-color: white;
+        margin: 25px auto;
+        padding: 25px;
+        max-width: 900px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    section h2 {
+        color: #315c4c;
+        border-bottom: 2px solid #d5e0d9;
+        padding-bottom: 10px;
+    }
+table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: white;
+    }
+
+    th {
+        background-color: #315c4c;
+        color: white;
+        padding: 14px;
+        text-align: left;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #d5e0d9;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f6f4;
+    }
+
+    tr:hover {
+        background-color: #e2eee7;
+    }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ветеринарная клиника</h1>
+        <p>Информационная система клиники</p>
+    </header>
+
+    <nav>
+    <a href="#home">Главная</a>
+    <a href="#patients">Пациенты</a>
+    <a href="registration.html">Регистрация пациента</a>
+    <a href="#appointments">Приёмы</a>
+    <a href="#doctors">Врачи</a>
+    <a href="#services">Медицинские услуги</a>
+    <a href="#prescriptions">Рецепты</a>
+</nav>
+    <section id="home">
+        <h2>Главная страница</h2>
+        <p>Добро пожаловать в систему управления ветеринарной клиникой!</p>
+    </section>
+
+    <section id="patients">
+    <h2>Пациенты</h2>
+
+    <p>Список зарегистрированных животных клиники.</p>
+
+    <table>
+        <tr>
+        <th>ID</th>
+        <th>Кличка</th>
+        <th>Вид животного</th>
+        <th>Порода</th>
+        <th>Владелец</th>
+    </tr>
+
+    <tbody id="patientsTable">
+    </tbody>
+    </table>
+</section>
+
+    <section id="registration">
+        <h2>Регистрация пациента</h2>
+        <p>Добавление нового клиента и его животного.</p>
+    </section>
+
+    <section id="appointments">
+    <h2>Приёмы</h2>
+    <p>Расписание посещений ветеринарной клиники.</p>
+<p>
+    <a href="appointment.html">Записать пациента на приём</a>
+</p>
+
+    <table>
+        <table>
+    <tr>
+        <th>ID</th>
+        <th>Дата</th>
+        <th>Время</th>
+        <th>Пациент</th>
+        <th>Ветеринарный врач</th>
+        <th>Причина посещения</th>
+    </tr>
+
+    <tbody id="appointmentsTable">
+    </tbody>
+</table>
+    </table>
+
+</section>
+
+    <section id="doctors">
+        <h2>Ветеринарные врачи</h2>
+    <p>Список специалистов ветеринарной клиники.</p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>ФИО врача</th>
+            <th>Специализация</th>
+            <th>Опыт работы</th>
+            <th>Контактный телефон</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Иванова Анна Викторовна</td>
+            <td>Терапевт</td>
+            <td>8 лет</td>
+            <td>+375 29 111-22-33</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Петров Сергей Николаевич</td>
+            <td>Хирург</td>
+            <td>12 лет</td>
+            <td>+375 29 222-33-44</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Сидорова Елена Павловна</td>
+            <td>Дерматолог</td>
+            <td>5 лет</td>
+            <td>+375 29 333-44-55</td>
+        </tr>
+    </table>
+    </section>
+
+    <section id="services">
+    <h2>Медицинские услуги</h2>
+    <p>Перечень услуг, предоставляемых ветеринарной клиникой.</p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Название услуги</th>
+            <th>Описание</th>
+            <th>Стоимость</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Первичный осмотр</td>
+            <td>Общий осмотр животного ветеринарным врачом</td>
+            <td>30 BYN</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Вакцинация</td>
+            <td>Проведение профилактической прививки</td>
+            <td>45 BYN</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>УЗИ</td>
+            <td>Ультразвуковое исследование внутренних органов</td>
+            <td>60 BYN</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>Хирургическая операция</td>
+            <td>Проведение хирургического вмешательства</td>
+            <td>От 100 BYN</td>
+        </tr>
+    </table>
+</section>
+
+    <section id="prescriptions">
+        
+    <h2>Рецепты и назначения</h2>
+    <p>Список назначений ветеринарных врачей для пациентов клиники.</p>
+<p>
+    <a href="prescription.html">Оформить новый рецепт</a>
+</p>
+    <table>
+       <table>
+    <tr>
+        <th>ID</th>
+        <th>Пациент</th>
+        <th>Ветеринарный врач</th>
+        <th>Препарат</th>
+        <th>Дозировка</th>
+        <th>Продолжительность лечения</th>
+    </tr>
+
+    <tbody id="prescriptionsTable">
+    </tbody>
+</table>
+    </table>
+
+    </section>
+<script>
+    // Получаем список зарегистрированных пациентов
+    const patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+    // Находим тело таблицы
+    const tableBody = document.getElementById("patientsTable");
+
+    // Переводим значения видов животных на русский язык
+    const animalTypes = {
+        dog: "Собака",
+        cat: "Кошка",
+        other: "Другое"
+    };
+
+    // Перебираем всех сохранённых пациентов
+    patients.forEach((patient, index) => {
+
+        // Создаём новую строку таблицы
+        const row = document.createElement("tr");
+
+        // Формируем данные для столбцов
+        const values = [
+            index + 1,
+            patient.name,
+            animalTypes[patient.type] || patient.type,
+            patient.breed,
+            patient.owner
+        ];
+
+        // Создаём ячейки и добавляем их в строку
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        // Добавляем строку в таблицу
+        tableBody.appendChild(row);
+    });
+</script>
+<script>
+    // Получаем сохранённые записи на приём
+    const appointments = JSON.parse(
+        localStorage.getItem("appointments")
+    ) || [];
+
+    // Находим тело таблицы приёмов
+    const appointmentsTable = document.getElementById("appointmentsTable");
+
+    // Перебираем все записи
+    appointments.forEach((appointment, index) => {
+
+        // Создаём новую строку таблицы
+        const row = document.createElement("tr");
+
+        // Формируем данные для столбцов
+        const values = [
+            index + 1,
+            appointment.date,
+            appointment.time,
+            appointment.patientName,
+            appointment.doctor,
+            appointment.reason
+        ];
+
+        // Создаём ячейки таблицы
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        // Добавляем строку в таблицу
+        appointmentsTable.appendChild(row);
+    });
+</script>
+<script>
+    // Получаем сохранённые рецепты
+    const prescriptions = JSON.parse(
+        localStorage.getItem("prescriptions")
+    ) || [];
+
+    // Находим таблицу рецептов
+    const prescriptionsTable = document.getElementById("prescriptionsTable");
+
+    // Перебираем все рецепты
+    prescriptions.forEach((prescription, index) => {
+
+        // Создаём новую строку
+        const row = document.createElement("tr");
+
+        // Подготавливаем данные для столбцов
+        const values = [
+            index + 1,
+            prescription.patientName,
+            prescription.doctor,
+            prescription.medicine,
+            prescription.dosage,
+            prescription.duration
+        ];
+
+        // Создаём ячейки таблицы
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        // Добавляем строку в таблицу
+        prescriptionsTable.appendChild(row);
+    });
+</script>
+</body>
+</html>

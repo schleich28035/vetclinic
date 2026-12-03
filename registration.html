@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация пациента</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #edf3ef;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #315c4c;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        nav {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #d5e0d9;
+        }
+
+        nav a {
+            color: #315c4c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #8a6045;
+        }
+
+        section {
+            background-color: white;
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 650px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #315c4c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd8d0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #315c4c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #244536;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ветеринарная клиника</h1>
+        <p>Регистрация нового пациента</p>
+    </header>
+
+    <nav>
+        <a href="vetclinic.html">← Вернуться на главную страницу</a>
+    </nav>
+
+    <section>
+        <h2>Данные нового пациента</h2>
+
+        <form id="patientForm">
+            <label for="petName">Кличка животного:</label>
+            <input type="text" id="petName" placeholder="Введите кличку">
+
+            <label for="animalType">Вид животного:</label>
+            <select id="animalType">
+                <option value="">Выберите вид животного</option>
+                <option value="dog">Собака</option>
+                <option value="cat">Кошка</option>
+                <option value="other">Другое</option>
+            </select>
+
+            <label for="breed">Порода:</label>
+            <input type="text" id="breed" placeholder="Введите породу">
+
+            <label for="age">Возраст:</label>
+            <input type="number" id="age" min="0" placeholder="Введите возраст">
+
+            <h2>Данные владельца</h2>
+
+            <label for="ownerName">ФИО владельца:</label>
+            <input type="text" id="ownerName" placeholder="Введите ФИО">
+
+            <label for="phone">Контактный телефон:</label>
+            <input type="tel" id="phone" placeholder="+375 XX XXX-XX-XX">
+
+            <button type="submit">Зарегистрировать пациента</button>
+        </form>
+    </section>
+<script>
+    const form = document.getElementById("patientForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Получаем данные из формы
+        const patient = {
+            id: Date.now(),
+            name: document.getElementById("petName").value,
+            type: document.getElementById("animalType").value,
+            breed: document.getElementById("breed").value,
+            age: document.getElementById("age").value,
+            owner: document.getElementById("ownerName").value,
+            phone: document.getElementById("phone").value
+        };
+
+        // Получаем ранее сохранённых пациентов
+        let patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+        // Добавляем нового пациента
+        patients.push(patient);
+
+        // Сохраняем обновлённый список
+        localStorage.setItem("patients", JSON.stringify(patients));
+
+        alert("Пациент успешно зарегистрирован!");
+
+        // Очищаем форму
+        form.reset();
+    });
+</script>
+</body>
+</html>
