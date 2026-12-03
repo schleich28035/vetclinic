@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление рецепта</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #edf3ef;
+            color: #333333;
+            margin: 0;
+        }
+
+        header {
+            background-color: #315c4c;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        nav {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #315c4c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            background-color: white;
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 650px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #315c4c;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd8d0;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #315c4c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #244536;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ветеринарная клиника</h1>
+        <p>Оформление рецепта</p>
+    </header>
+
+    <nav>
+        <a href="vetclinic.html">← Вернуться на главную страницу</a>
+    </nav>
+
+    <section>
+        <h2>Новое назначение</h2>
+
+        <form id="prescriptionForm">
+
+            <label for="patient">Пациент:</label>
+            <select id="patient" required>
+                <option value="">Выберите пациента</option>
+            </select>
+
+            <label for="doctor">Ветеринарный врач:</label>
+            <select id="doctor" required>
+                <option value="">Выберите врача</option>
+                <option value="Иванова Анна Викторовна">Иванова Анна Викторовна</option>
+                <option value="Петров Сергей Николаевич">Петров Сергей Николаевич</option>
+                <option value="Сидорова Елена Павловна">Сидорова Елена Павловна</option>
+            </select>
+
+            <label for="medicine">Препарат:</label>
+            <input type="text" id="medicine" required>
+
+            <label for="dosage">Дозировка:</label>
+            <input type="text" id="dosage" required>
+
+            <label for="duration">Продолжительность лечения:</label>
+            <input type="text" id="duration" required>
+
+            <button type="submit">Сохранить рецепт</button>
+
+        </form>
+    </section>
+
+    <script>
+        // Получаем зарегистрированных пациентов
+        const patients = JSON.parse(localStorage.getItem("patients")) || [];
+
+        const patientSelect = document.getElementById("patient");
+
+        // Заполняем список пациентов
+        patients.forEach(patient => {
+            const option = document.createElement("option");
+
+            option.value = patient.id;
+            option.textContent = patient.name;
+
+            patientSelect.appendChild(option);
+        });
+
+        const form = document.getElementById("prescriptionForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const selectedPatient = patients.find(
+                patient => String(patient.id) === patientSelect.value
+            );
+
+            if (!selectedPatient) {
+                alert("Выберите зарегистрированного пациента!");
+                return;
+            }
+
+            // Создаём объект рецепта
+            const prescription = {
+                id: Date.now(),
+                patientId: selectedPatient.id,
+                patientName: selectedPatient.name,
+                doctor: document.getElementById("doctor").value,
+                medicine: document.getElementById("medicine").value,
+                dosage: document.getElementById("dosage").value,
+                duration: document.getElementById("duration").value
+            };
+
+            // Получаем ранее сохранённые рецепты
+            let prescriptions = JSON.parse(
+                localStorage.getItem("prescriptions")
+            ) || [];
+
+            // Добавляем новый рецепт
+            prescriptions.push(prescription);
+
+            // Сохраняем список рецептов
+            localStorage.setItem(
+                "prescriptions",
+                JSON.stringify(prescriptions)
+            );
+
+            alert("Рецепт успешно сохранён!");
+
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
